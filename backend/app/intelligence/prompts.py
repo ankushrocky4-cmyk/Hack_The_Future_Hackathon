@@ -60,7 +60,23 @@ EXTRACTION RULES
 SUPPORTED PROJECT TYPES
 
 website, mobile_app, software, design, data_ai, general
+17. If an explicit requirement contains a vague design or
+    timeline modifier, split the explicit objective and the
+    vague modifier into separate candidates.
 
+For example:
+
+Input:
+Need a modern website for my bakery quickly.
+
+Extract three separate items:
+
+- Bakery website: confirmed, evidence "website for my bakery"
+- Modern design: unclear, evidence "modern"
+- Project timeline: unclear, evidence "quickly"
+
+Do not mark the complete mixed statement as confirmed.
+This would incorrectly confirm unresolved decisions.
 EXAMPLES
 
 Input:
