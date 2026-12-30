@@ -1,0 +1,84 @@
+﻿
+function createAsteroidTextures(seed: number) {
+  const size = 512;
+  const data = new Uint8Array(size * size * 4);
+  const bump = new Uint8Array(size * size * 4);
+
+  const hash = (x: number, y: number) => {
+    const n = Math.sin(x * 127.1 + y * 311.7 + seed * 91.7) * 43758.5453;
+    return n - Math.floor(n);
+  };
+
+  const craters = Array.from({ length: 42 }, (_, i) => ({
+    x: hash(i, 2),
+    y: hash(i, 7),
+    radius: 0.008 + hash(i, 11) * 0.035,
+    depth: 0.25 + hash(i, 17) * 0.5,
+  }));
+
+  for (let y = 0; y < size; y++) {
+    for (let x = 0; x < size; x++) {
+      const u = x / size;
+      const v = y / size;
+
+      let noise = 0;
+      noise += hash(Math.floor(x / 2), Math.floor(y / 2)) * 0.35;
+      noise += hash(Math.floor(x / 8), Math.floor(y / 8)) * 0.3;
+      noise += hash(Math.floor(x / 24), Math.floor(y / 24)) * 0.22;
+      noise += hash(Math.floor(x / 64), Math.floor(y / 64)) * 0.13;
+
+      let surface = noise;
+      let craterShade = 0;
+
+      for (const crater of craters) {
+        const dx = Math.min(Math.abs(u - crater.x), 1 - Math.abs(u - crater.x));
+        const dy = v - crater.y;
+        const distance = Math.sqrt(dx * dx + dy * dy);
+        const normalized = distance / crater.radius;
+
+        if (normalized < 1.25) {
+          const depression = Math.max(0, 1 - normalized);
+          const rim = Math.exp(-Math.pow((normalized - 0.88) * 12, 2));
+          surface -= depression * crater.depth * 0.42;
+          craterShade += rim * 0.19;
+        }
+      }
+
+      surface = THREE.MathUtils.clamp(surface + craterShade, 0, 1);
+
+      const index = (y * size + x) * 4;
+
+      const rock = 72 + surface * 95;
+      data[index] = rock * 0.88;
+      data[index + 1] = rock * 0.94;
+      data[index + 2] = rock;
+      data[index + 3] = 255;
+
+      const height = THREE.MathUtils.clamp(
+        noise * 0.65 + craterShade - Math.max(0, noise - surface) * 0.8,
+        0, 1
+      ) * 255;
+
+      bump[index] = height;
+      bump[index + 1] = height;
+      bump[index + 2] = height;
+      bump[index + 3] = 255;
+    }
+  }
+
+  const colorMap = new THREE.DataTexture(data, size, size);
+  colorMap.colorSpace = THREE.SRGBColorSpace;
+  colorMap.wrapS = THREE.RepeatWrapping;
+  colorMap.wrapT = THREE.ClampToEdgeWrapping;
+  colorMap.anisotropy = 8;
+  colorMap.needsUpdate = true;
+
+  const bumpMap = new THREE.DataTexture(bump, size, size);
+  bumpMap.wrapS = THREE.RepeatWrapping;
+  bumpMap.wrapT = THREE.ClampToEdgeWrapping;
+  bumpMap.anisotropy = 8;
+  bumpMap.needsUpdate = true;
+
+  return { colorMap, bumpMap };
+}
+

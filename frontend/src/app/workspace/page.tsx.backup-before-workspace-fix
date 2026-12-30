@@ -1,0 +1,5 @@
+﻿import OrbitalHub from "@/components/OrbitalHub";
+
+export default function Workspace() {
+  return <OrbitalHub />;
+}
