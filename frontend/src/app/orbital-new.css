@@ -1,0 +1,232 @@
+﻿/* ORBITAL HUB — FINAL DESIGN */
+
+.orbital-hub {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  min-height: 650px;
+  overflow: hidden;
+  background: #02080b;
+  color: #eafff7;
+}
+
+.orbital-hub > canvas {
+  position: absolute !important;
+  inset: 0;
+  z-index: 0;
+}
+
+.orbital-ui {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(2,8,11,.65), transparent 22%, transparent 75%, rgba(2,8,11,.85));
+}
+
+.orbital-header, .orbital-footer, .orbital-legend,
+.orbital-intro, .orbital-hint {
+  pointer-events: auto;
+}
+
+.orbital-header {
+  height: 72px;
+  padding: 0 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(119,245,211,.12);
+}
+
+.orbital-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #eafff7;
+  font-size: 19px;
+  font-weight: 750;
+  letter-spacing: -1px;
+}
+
+.orbital-brand > span {
+  color: #75f3d0;
+  font-size: 27px;
+}
+
+.orbital-coordinates {
+  color: #688c80;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.orbital-online {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #8be8c7;
+  font-size: 9px;
+  letter-spacing: 1.4px;
+}
+
+.orbital-online i, .hint-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #72f5d0;
+  box-shadow: 0 0 13px #72f5d0;
+  animation: orbitalPulse 2s ease-in-out infinite;
+}
+
+.orbital-intro {
+  position: absolute;
+  top: 12%;
+  left: 0;
+  right: 0;
+  text-align: center;
+}
+
+.orbital-intro > span {
+  color: #78eac9;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+}
+
+.orbital-intro h1 {
+  margin: 13px 0 8px;
+  font-size: clamp(35px, 4vw, 53px);
+  line-height: 1.05;
+  letter-spacing: -2.5px;
+}
+
+.orbital-intro h1 em {
+  color: #7af0ce;
+  font-style: normal;
+  text-shadow: 0 0 30px rgba(84,255,207,.22);
+}
+
+.orbital-intro p {
+  color: #91aaa1;
+  font-size: 12px;
+}
+
+.orbital-hint {
+  position: absolute;
+  bottom: 13%;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: #83aa9b;
+  font-size: 8px;
+  letter-spacing: 2px;
+}
+
+.asteroid-hologram {
+  width: 205px;
+  padding: 13px 15px;
+  border: 1px solid rgba(104,255,210,.55);
+  border-radius: 5px;
+  background: rgba(3,20,19,.92);
+  box-shadow: 0 0 35px rgba(67,255,199,.17);
+  backdrop-filter: blur(12px);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: #dffff4;
+  text-align: left;
+}
+
+.asteroid-hologram span {
+  color: #69e8c2;
+  font-size: 8px;
+  letter-spacing: 1.5px;
+}
+
+.asteroid-hologram strong {
+  font-size: 11px;
+  letter-spacing: .8px;
+}
+
+.asteroid-hologram small {
+  color: #92b5a7;
+  font-size: 10px;
+}
+
+.asteroid-hologram b {
+  color: #72f5d0;
+  font-size: 8px;
+  letter-spacing: 1px;
+  margin-top: 5px;
+}
+
+.orbital-legend {
+  position: absolute;
+  left: 50%;
+  bottom: 6%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 22px;
+  white-space: nowrap;
+}
+
+.orbital-legend button {
+  border: 0;
+  background: transparent;
+  color: #76998b;
+  font-size: 8px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: color .2s;
+}
+
+.orbital-legend button span {
+  color: #4e806e;
+  margin-right: 5px;
+}
+
+.orbital-legend button:hover,
+.orbital-legend button.legend-active {
+  color: #82f6d4;
+}
+
+.orbital-footer {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 42px;
+  padding: 0 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid rgba(119,245,211,.1);
+  color: #597c6e;
+  font-size: 8px;
+  letter-spacing: 1.4px;
+}
+
+@keyframes orbitalPulse {
+  0%, 100% { opacity: .5; }
+  50% { opacity: 1; }
+}
+
+@media (max-width: 700px) {
+  .orbital-header { height: 62px; padding: 0 18px; }
+  .orbital-coordinates { display: none; }
+  .orbital-intro { top: 12%; padding: 0 15px; }
+  .orbital-intro h1 { font-size: 36px; }
+  .orbital-hint { bottom: 17%; font-size: 7px; letter-spacing: 1px; }
+  .orbital-legend {
+    bottom: 7%;
+    width: 95%;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .orbital-legend button { font-size: 7px; }
+  .orbital-footer { display: none; }
+}
