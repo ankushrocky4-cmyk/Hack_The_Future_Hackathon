@@ -78,7 +78,7 @@ export default function NewAnalysisPage() {
     setError("");
 
     const controller = new AbortController();
-    const timeout = window.setTimeout(() => controller.abort(), 120000);
+    const timeout = window.setTimeout(() => controller.abort(), 180000);
 
     try {
       const baseUrl = (
@@ -119,7 +119,7 @@ export default function NewAnalysisPage() {
       setError(
         err instanceof Error
           ? err.name === "AbortError"
-            ? "The analysis request timed out after 120 seconds. The backend may be waking up. Please try again."
+            ? "The analysis request timed out after 180 seconds. The backend may be waking up. Please try again."
             : err.message.includes("Failed to fetch")
               ? "Could not reach the backend. Check your connection and try again."
               : err.message
@@ -133,7 +133,7 @@ export default function NewAnalysisPage() {
   }
 
   return (
-    <main className="br-cockpit-app">
+    <main className="br-cockpit-app br-new-analysis">
       <Cockpit />
 
       <div className="br-cockpit-vignette" />
@@ -194,7 +194,7 @@ export default function NewAnalysisPage() {
                 <aside className="br-tablet-sidebar">
                   <span className="br-tablet-nav-label">WORKSPACE</span>
                   <div className="br-tablet-nav active"><ScanLine size={16}/> New analysis</div>
-                  <Link href="/workspace" className="br-tablet-nav"><FolderOpen size={16}/> Project archive</Link>
+                  <Link href="/workspace/archive" className="br-tablet-nav"><FolderOpen size={16}/> Project archive</Link>
                   <span className="br-tablet-nav-label second">TOOLS</span>
                   <div className="br-tablet-nav muted"><Activity size={16}/> Requirement explorer</div>
                   <div className="br-tablet-nav muted"><FileText size={16}/> Brief generator</div>
@@ -269,7 +269,7 @@ export default function NewAnalysisPage() {
                                   key={example.type}
                                   disabled={loading}
                                   className={`br-type-option ${selected ? "selected" : ""}`}
-                                  onClick={() => { setProjectType(example.type); setRequest(example.text); setError(""); }}
+                                  onClick={() => { setProjectType(example.type); setRequest(current => current.trim() ? current : example.text); setError(""); }}
                                 >
                                   <span className="br-type-icon"><Icon size={19}/></span>
                                   <strong>{example.name}</strong>
