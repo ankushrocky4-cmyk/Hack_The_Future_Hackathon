@@ -305,3 +305,22 @@ async def test_duplicate_candidate_blocked():
 
     assert len(result.requirements) == 1
     assert result.blocked_candidates == 1
+@pytest.mark.asyncio
+async def test_clear_deliverable_with_vague_modifier():
+
+    engine = make_engine([
+        supported_review()
+    ])
+
+    result = await engine.verify(
+        "Need a modern website for my bakery.",
+        [
+            make_candidate(
+                "Website for my bakery",
+                "modern website for my bakery",
+                category="deliverable",
+            )
+        ],
+    )
+
+    assert result.requirements[0].status == "confirmed"    

@@ -133,9 +133,18 @@ def evaluate_guards(
             f"Non-explicit modality: {candidate.modality}."
         )
 
+    ambiguity_text = candidate.statement
+
+    if candidate.category in {
+    "design",
+    "timeline",
+    "budget",
+        }:
+       ambiguity_text += " " + evidence.quote
+
     vague_terms = VAGUE_PATTERN.findall(
-        candidate.statement + " " + evidence.quote
-    )
+    ambiguity_text
+)
 
     if vague_terms:
 
